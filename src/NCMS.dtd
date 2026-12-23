@@ -1,0 +1,3 @@
+<!ELEMENT Solution (Project+)>
+<!ELEMENT Project EMPTY>
+<!ATTLIST Project Path CDATA #REQUIRED>
