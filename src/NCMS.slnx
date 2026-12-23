@@ -1,5 +1,5 @@
 <!DOCTYPE Solution SYSTEM "NCMS.dtd">
 <Solution>
-    <Project Path="NCMS.Core/NCMS.Core.csproj" />
-    <Project Path="NCMS.Client/NCMS.Client.csproj" />
+    <Project Path="NCMS/NCMS.csproj" />
+    <Project Path="Tests/Tests.csproj" />
 </Solution>

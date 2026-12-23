@@ -12,6 +12,8 @@ public sealed class NeuralContext
     public ContextMetaInfo MetaInfo { get; private set; }
     public Settings Settings { get; private set; }
 
+    internal ChatMessage? SystemPrompt => _systemPrompt;
+
     /// <summary>
     /// Raised once when the context usage crosses <see cref="Settings.SummarizedEdge"/>.
     /// </summary>
@@ -39,23 +41,23 @@ public sealed class NeuralContext
         UpdateContextMetaInfo(MetaInfo.ContextTokenCount);
     }
 
-    public LlmRequest CreateRequest(ChatMessage message)
+    public LlmRequest CreateRequest(ChatMessage message, bool? stream = null)
     {
         _messages.Add(message);
 
-        return CreateApiRequest();
+        return CreateApiRequest(stream);
     }
 
-    public LlmRequest CreateRequest(List<ChatMessage> messages)
+    public LlmRequest CreateRequest(List<ChatMessage> messages, bool? stream = null)
     {
         _messages.AddRange(messages);
 
-        return CreateApiRequest();
+        return CreateApiRequest(stream);
     }
 
-    private LlmRequest CreateApiRequest()
+    private LlmRequest CreateApiRequest(bool? stream)
     {
-        var request = JsonRequestFactory.Create(Settings, BuildRequestMessages());
+        var request = JsonRequestFactory.Create(Settings, BuildRequestMessages(), stream);
 
         // Request bodies already contain base64 copies of images, so history replaces the
         // payloads with a text placeholder; otherwise every screenshot is resent on each turn
@@ -232,11 +234,39 @@ public sealed class NeuralContext
         var keep = Math.Max(0, Settings.KeepLastMessages);
         var start = Math.Max(0, _messages.Count - keep);
 
+        // An in-flight tool call group cannot be summarized without breaking the next
+        // tool response, so keep the trailing group even when KeepLastMessages is 0.
+        if (keep == 0)
+        {
+            var groupStart = GetTrailingToolCallGroupStart();
+            if (groupStart >= 0)
+                start = groupStart;
+        }
+
         // Do not cut inside a tool call group: a preserved tool result needs its assistant call.
         while (start > 0 && start < _messages.Count && IsToolMessage(_messages[start]))
             start--;
 
         return start;
+    }
+
+    private int GetTrailingToolCallGroupStart()
+    {
+        if (_messages.Count == 0)
+            return -1;
+
+        var index = _messages.Count - 1;
+
+        if (IsToolMessage(_messages[index]))
+        {
+            while (index > 0 && IsToolMessage(_messages[index]))
+                index--;
+        }
+
+        return _messages[index].Role == SetRole.SetAssistant()
+               && _messages[index].ToolCalls is { Count: > 0 }
+            ? index
+            : -1;
     }
 
     public void AddAssistantResponse(ChatMessage message) => _messages.Add(message);

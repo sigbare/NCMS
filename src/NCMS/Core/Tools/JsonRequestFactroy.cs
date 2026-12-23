@@ -1,5 +1,4 @@
 
-using MsHarness.Core.Models.LlmModels.Requests.Anthropic;
 using NCMS.Core.Models;
 using NCMS.Core.Models.Chat;
 using NCMS.Core.Models.Enums;
@@ -9,7 +8,10 @@ namespace NCMS.Core.Tools;
 
 public sealed class JsonRequestFactory
 {
-    public static LlmRequest Create(Settings settings, IReadOnlyList<ChatMessage> messages)
+    public static LlmRequest Create(
+        Settings settings,
+        IReadOnlyList<ChatMessage> messages,
+        bool? stream = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(messages);
@@ -22,19 +24,19 @@ public sealed class JsonRequestFactory
                 settings.Provider,
                 uri,
                 CreateAnthropicHeaders(settings.ApiKey),
-                AnthropicMessagesRequest.Create(settings, messages)),
+                AnthropicMessagesRequest.Create(settings, messages, stream)),
 
             ApiType.LlamaCpp => new LlmRequest(
                 settings.Provider,
                 uri,
                 CreateBearerHeaders(settings.ApiKey),
-                LlamaChatRequest.Create(settings, messages)),
+                LlamaChatRequest.Create(settings, messages, stream)),
 
             ApiType.OpenAi => new LlmRequest(
                 settings.Provider,
                 uri,
                 CreateBearerHeaders(settings.ApiKey),
-                OpenAiChatRequest.Create(settings, messages)),
+                OpenAiChatRequest.Create(settings, messages, stream)),
 
             _ => throw new NotSupportedException(
                 $"Provider {settings.Provider} is not supported.")

@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using System.Text;
-using MsHarness.Core.Models.LlmModels.Requests.Anthropic;
 using NCMS.Core.Abstractions;
 using NCMS.Core.Models;
 using NCMS.Core.Models.Chat;
@@ -9,7 +8,7 @@ using NCMS.Core.Models.Request;
 using NCMS.Core.Models.Responce;
 using NCMS.Core.Tools;
 
-namespace NCMS.Client.Services;
+namespace NCMS.Client;
 
 public sealed class NeuralClient(bool isDebugMode = false) : INeuralClient
 {
@@ -54,10 +53,11 @@ public sealed class NeuralClient(bool isDebugMode = false) : INeuralClient
     {
         var settings = (_context?.Settings) ?? throw new Exception("Settings not set firs create new context");
 
-        if (clearSystemPrompt)
-            _context = new NeuralContext(settings, null);
+        var systemPrompt = newSystemPrompt;
+        if (systemPrompt is null && !clearSystemPrompt)
+            systemPrompt = _context!.SystemPrompt?.GetText();
 
-        _context = new NeuralContext(settings, newSystemPrompt);
+        _context = new NeuralContext(settings, systemPrompt);
     }
 
     public bool TrySubscribeSummarizationThreshold(Action<ContextMetaInfo> action, out string error)
@@ -80,7 +80,7 @@ public sealed class NeuralClient(bool isDebugMode = false) : INeuralClient
     {
         ArgumentNullException.ThrowIfNull(_context);
 
-        var request = _context.CreateRequest(messages);
+        var request = _context.CreateRequest(messages, stream: false);
 
         using var response = await SendRequestAsync(
             request,
@@ -119,7 +119,7 @@ public sealed class NeuralClient(bool isDebugMode = false) : INeuralClient
         if (_context is null)
             throw new Exception("Error: Please first create new context");
 
-        var request = _context.CreateRequest(messages);
+        var request = _context.CreateRequest(messages, stream: true);
 
         using var response = await SendRequestAsync(
             request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
@@ -277,7 +277,8 @@ public sealed class NeuralClient(bool isDebugMode = false) : INeuralClient
         var summarySettings = CreateSummarizationSettings(context.Settings);
         var summaryRequest = JsonRequestFactory.Create(
             summarySettings,
-            CreateSummarizationMessages(summarySettings, messagesToSummarize));
+            CreateSummarizationMessages(summarySettings, messagesToSummarize),
+            stream: false);
 
         try
         {

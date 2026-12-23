@@ -16,20 +16,25 @@ public sealed class LlamaChatRequest : OpenAiChatRequest
 
     public static new LlamaChatRequest Create(
         Settings settings,
-        IReadOnlyList<ChatMessage> messages)
-        => new()
+        IReadOnlyList<ChatMessage> messages,
+        bool? stream = null)
+    {
+        var streaming = stream ?? settings.Stream;
+
+        return new()
         {
             Model = settings.ModelName,
             Messages = MapMessages(messages),
             Temperature = settings.Temperature,
             TopP = settings.Top_P,
             MaxTokens = settings.MaxTokens,
-            Stream = settings.Stream,
-            StreamOptions = settings.Stream ? new StreamOptions(true) : null,
+            Stream = streaming,
+            StreamOptions = streaming ? new StreamOptions(true) : null,
             Tools = MapTools(settings.Tools),
             ChatTemplateKwargs = new Dictionary<string, bool>
             {
                 ["enable_thinking"] = settings.Thinking.Enabled
             }
         };
+    }
 }

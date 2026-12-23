@@ -4,9 +4,10 @@ using System.Runtime.Versioning;
 using System.Text;
 using NCMS.Core.Abstractions;
 using NCMS.Core.Models;
+using NCMS;
 using NCMS.Core.Models.Responce;
 
-namespace NCMS.Client.Services;
+namespace NCMS.Client;
 
 public sealed class DebugWindow : IDebugWindow, IDisposable
 {

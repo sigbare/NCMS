@@ -1,10 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using NCMS.Core.Models;
 using NCMS.Core.Models.Chat;
 using NCMS.Core.Tools;
 
-namespace MsHarness.Core.Models.LlmModels.Requests.Anthropic;
+namespace NCMS.Core.Models.Request;
 
 /// <summary>Request body for the Anthropic Messages API.</summary>
 public sealed class AnthropicMessagesRequest
@@ -52,7 +51,8 @@ public sealed class AnthropicMessagesRequest
 
     public static AnthropicMessagesRequest Create(
         Settings settings,
-        IReadOnlyList<ChatMessage> messages)
+        IReadOnlyList<ChatMessage> messages,
+        bool? stream = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(messages);
@@ -69,7 +69,7 @@ public sealed class AnthropicMessagesRequest
             // Extended thinking is incompatible with sampling overrides.
             Temperature = thinking is null ? settings.Temperature : null,
             TopP = thinking is null ? settings.Top_P : null,
-            Stream = settings.Stream,
+            Stream = stream ?? settings.Stream,
             Tools = CreateTools(settings.Tools),
             Thinking = thinking,
             OutputConfig = thinking is null

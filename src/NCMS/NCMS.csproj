@@ -1,15 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <ProjectReference Include="..\NCMS.Core\NCMS.Core.csproj" />
-  </ItemGroup>
 
   <PropertyGroup>
     <PackageId>NCMS</PackageId>
-    <Version>0.1.1-a</Version>
+    <Version>0.2.1</Version>
     <Authors>Behemot</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/sigbare/NCMS</RepositoryUrl>
+    <Description>.NET client for working with multiple AI providers through a unified interface: OpenAI, Anthropic (Claude) and Llama.</Description>
+
 
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -24,5 +23,4 @@
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="" />
   </ItemGroup>
-
 </Project>

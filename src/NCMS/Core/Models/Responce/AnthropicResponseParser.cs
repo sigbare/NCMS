@@ -102,9 +102,12 @@ public static class AnthropicResponseParser
         int? cachedInputTokens,
         int? reasoningTokens)
     {
-        int? totalTokens = inputTokens is null && outputTokens is null
-            ? null
-            : (inputTokens ?? 0) + (outputTokens ?? 0);
+        // Anthropic reports cached input tokens separately from input_tokens, while
+        // OpenAI-compatible providers include cached tokens in prompt_tokens.
+        int? totalTokens =
+            inputTokens is null && outputTokens is null && cachedInputTokens is null
+                ? null
+                : (inputTokens ?? 0) + (outputTokens ?? 0) + (cachedInputTokens ?? 0);
 
         return new NeuralMetaInfo
         {

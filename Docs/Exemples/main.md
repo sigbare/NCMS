@@ -5,7 +5,7 @@ exemple used debug window
 ## STREAM
 
 ```cs
-using NCMS.Client.Services;
+using NCMS.Client;
 using NCMS.Core.Models;
 using NCMS.Core.Models.Chat;
 using NCMS.Core.Models.Enums;
@@ -130,12 +130,11 @@ else
 ## NOT STREAM
 
 ```cs
-using NCMS.Client.Services;
+using NCMS.Client;
 using NCMS.Core.Models;
 using NCMS.Core.Models.Chat;
 using NCMS.Core.Models.Enums;
 using NCMS.Core.Tools;
-using NCMS.DebugWindow;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
