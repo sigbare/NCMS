@@ -46,10 +46,9 @@ public class OpenAiChatRequest
     public static OpenAiChatRequest Create(
         Settings settings,
         IReadOnlyList<ChatMessage> messages,
-        bool? stream = null)
+        bool stream)
     {
         var thinking = settings.Thinking;
-        var streaming = stream ?? settings.Stream;
 
         return new OpenAiChatRequest
         {
@@ -58,8 +57,8 @@ public class OpenAiChatRequest
             Temperature = settings.Temperature,
             TopP = settings.Top_P,
             MaxTokens = settings.MaxTokens,
-            Stream = streaming,
-            StreamOptions = streaming ? new StreamOptions(true) : null,
+            Stream = stream,
+            StreamOptions = stream ? new StreamOptions(true) : null,
             Tools = MapTools(settings.Tools),
             Thinking = new ThinkingToggle(thinking.Enabled ? "enabled" : "disabled"),
             ReasoningEffort = thinking.Enabled ? thinking.EffortValue : null,

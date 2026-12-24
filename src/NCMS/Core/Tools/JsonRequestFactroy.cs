@@ -11,7 +11,7 @@ public sealed class JsonRequestFactory
     public static LlmRequest Create(
         Settings settings,
         IReadOnlyList<ChatMessage> messages,
-        bool? stream = null)
+        bool stream)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(messages);

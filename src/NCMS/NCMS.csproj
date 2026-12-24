@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageId>NCMS</PackageId>
-    <Version>0.2.1</Version>
+    <Version>0.3.2</Version>
     <Authors>Behemot</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>

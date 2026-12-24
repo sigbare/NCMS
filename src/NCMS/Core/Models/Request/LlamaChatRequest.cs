@@ -17,9 +17,8 @@ public sealed class LlamaChatRequest : OpenAiChatRequest
     public static new LlamaChatRequest Create(
         Settings settings,
         IReadOnlyList<ChatMessage> messages,
-        bool? stream = null)
+        bool stream)
     {
-        var streaming = stream ?? settings.Stream;
 
         return new()
         {
@@ -28,8 +27,8 @@ public sealed class LlamaChatRequest : OpenAiChatRequest
             Temperature = settings.Temperature,
             TopP = settings.Top_P,
             MaxTokens = settings.MaxTokens,
-            Stream = streaming,
-            StreamOptions = streaming ? new StreamOptions(true) : null,
+            Stream = stream,
+            StreamOptions = stream ? new StreamOptions(true) : null,
             Tools = MapTools(settings.Tools),
             ChatTemplateKwargs = new Dictionary<string, bool>
             {

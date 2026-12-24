@@ -329,7 +329,6 @@ public sealed class NeuralClient(bool isDebugMode = false) : INeuralClient
         KeepLastMessages = source.KeepLastMessages,
         SummaryMessagePrefix = source.SummaryMessagePrefix,
         SummarizationPrompt = source.SummarizationPrompt,
-        Stream = false,
         Thinking = source.Thinking,
         Tools = null,
     };

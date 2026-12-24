@@ -41,21 +41,21 @@ public sealed class NeuralContext
         UpdateContextMetaInfo(MetaInfo.ContextTokenCount);
     }
 
-    public LlmRequest CreateRequest(ChatMessage message, bool? stream = null)
+    public LlmRequest CreateRequest(ChatMessage message, bool stream)
     {
         _messages.Add(message);
 
         return CreateApiRequest(stream);
     }
 
-    public LlmRequest CreateRequest(List<ChatMessage> messages, bool? stream = null)
+    public LlmRequest CreateRequest(List<ChatMessage> messages, bool stream)
     {
         _messages.AddRange(messages);
 
         return CreateApiRequest(stream);
     }
 
-    private LlmRequest CreateApiRequest(bool? stream)
+    private LlmRequest CreateApiRequest(bool stream)
     {
         var request = JsonRequestFactory.Create(Settings, BuildRequestMessages(), stream);
 

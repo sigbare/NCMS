@@ -30,11 +30,6 @@ public sealed class Settings
         "agreements, decisions, open questions, names, paths, commands, and tool call " +
         "results. Return only the summary text.";
 
-    /// <summary>
-    /// Streaming flag used by request builders. The client forces this per call:
-    /// non-streaming for SendAsync and streaming for StreamAsync.
-    /// </summary>
-    public bool Stream { get; set; } = false;
     public ThinkingOptions Thinking { get; set; } = new();
     public IReadOnlyList<Tool>? Tools { get; set; }
 
@@ -59,7 +54,6 @@ public sealed class Settings
         str.AppendLine($"KeepLastMessages: {KeepLastMessages}");
         str.AppendLine($"SummaryMessagePrefix: {SummaryMessagePrefix}");
         str.AppendLine($"SummarizationPrompt: {SummarizationPrompt}");
-        str.AppendLine($"Stream: {Stream}");
         str.AppendLine($"Thinking: {Thinking}");
 
         str.AppendLine(separator);

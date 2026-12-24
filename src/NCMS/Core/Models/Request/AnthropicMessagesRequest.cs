@@ -52,7 +52,7 @@ public sealed class AnthropicMessagesRequest
     public static AnthropicMessagesRequest Create(
         Settings settings,
         IReadOnlyList<ChatMessage> messages,
-        bool? stream = null)
+        bool stream)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(messages);
@@ -69,7 +69,7 @@ public sealed class AnthropicMessagesRequest
             // Extended thinking is incompatible with sampling overrides.
             Temperature = thinking is null ? settings.Temperature : null,
             TopP = thinking is null ? settings.Top_P : null,
-            Stream = stream ?? settings.Stream,
+            Stream = stream,
             Tools = CreateTools(settings.Tools),
             Thinking = thinking,
             OutputConfig = thinking is null

@@ -3,7 +3,7 @@ using NCMS.Core.Models.Chat;
 using NCMS.Core.Models.Enums;
 using NCMS.Core.Models.Responce;
 
-namespace NCMS.Tests.Core;
+namespace Tests.Core;
 
 public class OpenAiResponseParserTests
 {
